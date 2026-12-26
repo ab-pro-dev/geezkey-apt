@@ -1,9 +1,20 @@
-# GeezKey for Ubuntu, Debian and Kali
+# GeezKey for Linux
 
-GeezKey is an Amharic keyboard for Linux desktops using IBus. This APT
-repository currently offers **1.2.0-rc4**, a release candidate. It requires
-Python 3.11+, GTK 4.6+, Libadwaita 1.4+ and IBus. Other distributions
-and older releases may lack these dependencies.
+[Install GeezKey 1.2.0](https://ab-pro-dev.github.io/geezkey-apt/) · [Report an issue](https://github.com/ab-pro-dev/geezkey-apt/issues/new?template=typing.md)
+
+GeezKey is an Amharic keyboard for Linux desktops using IBus. It requires
+Python 3.11+, GTK 4.6+, Libadwaita 1.4+ and IBus.
+
+| Distribution | Signed repository | Install after setup |
+| --- | --- | --- |
+| Ubuntu, Debian, Kali | APT | `sudo apt install geezkey` |
+| Fedora | DNF | `sudo dnf install geezkey` |
+| Arch Linux and CachyOS | pacman | `sudo pacman -Syu geezkey` |
+
+Use the [installation page](https://ab-pro-dev.github.io/geezkey-apt/) to
+select your distribution and add its repository. On rolling distributions,
+update your system before installation. Avoid mixing an older GLib with a
+newer GTK release.
 
 ## One-time setup
 

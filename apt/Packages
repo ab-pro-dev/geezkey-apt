@@ -1,15 +1,15 @@
 Package: geezkey
-Version: 1.2.0~rc4-1
+Version: 1.2.0-1
 Architecture: all
 Maintainer: ab-pro-dev <aberahagazi7@gmail.com>
 Installed-Size: 2247
 Depends: python3:any, python3 (>= 3.11), python3-gi, gir1.2-gtk-4.0 (>= 4.6), gir1.2-adw-1 (>= 1.4), gir1.2-ibus-1.0 (>= 1.5), ibus
 Recommends: fonts-noto-core
-Filename: ./geezkey_1.2.0~rc4-1_all.deb
-Size: 335778
-MD5sum: 33718ff12af46ffc5cd9453725dac4ed
-SHA1: 08875f5c1c96068ed89d03fb1b51598f8023df8a
-SHA256: 0c9d2ffe8ccae230f3baf9073a4a9b1844060154638cab19b2b5a6d22461764d
+Filename: ./geezkey_1.2.0-1_all.deb
+Size: 335840
+MD5sum: 42cc661417f0b3cdd801f2f2fc410999
+SHA1: a96609fd4a6f4c5665fdeecc53f1ada4bf7c84b8
+SHA256: 75a7875da41c3e7e7f5be6a7f7765d69465f78360412bfddcf76721f99dff7f7
 Section: utils
 Priority: optional
 Homepage: https://github.com/ab-pro-dev/GeezKey-Amharic-keyboard-application-for-Linux
