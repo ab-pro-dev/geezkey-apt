@@ -1,6 +1,6 @@
 # GeezKey for Linux
 
-[Install GeezKey 1.2.0](https://ab-pro-dev.github.io/geezkey-apt/) · [Report an issue](https://github.com/ab-pro-dev/geezkey-apt/issues/new?template=typing.md)
+[Install GeezKey 1.3.0](https://ab-pro-dev.github.io/geezkey-apt/) · [Report an issue](https://github.com/ab-pro-dev/geezkey-apt/issues/new?template=typing.md)
 
 GeezKey is an Amharic keyboard for Linux desktops using IBus. It requires
 Python 3.11+, GTK 4.6+, Libadwaita 1.4+ and IBus.
