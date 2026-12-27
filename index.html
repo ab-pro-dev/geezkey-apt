@@ -1,61 +1,124 @@
 <!doctype html>
 <html lang="en">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GeezKey · Amharic keyboard for Linux</title>
-<meta name="description" content="Type Amharic on Linux with GeezKey. Install signed packages on Ubuntu, Debian, Kali, Fedora or Arch Linux.">
-<link rel="icon" href="icon.png">
-<style>
-*{box-sizing:border-box}body{margin:auto;background:#f8f8fd;color:#1c2038;font:17px/1.55 system-ui,sans-serif;max-width:1050px;padding:0 5%}
-nav,header,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:1em}
-nav,footer{padding:22px 0}nav{border-bottom:1px solid #ddddea}nav b{display:flex;align-items:center;gap:10px;font-size:22px;letter-spacing:-1px}
-a{color:#4833ad;text-underline-offset:4px;font-weight:600}nav a{font-size:15px}
-header{padding:54px 0 42px;gap:6%}header>div{flex:1}h1,h2,h3{line-height:1.13;letter-spacing:-.04em;margin:.35em 0}
-h1{font-size:clamp(38px,5vw,62px)}h2{font-size:32px}p{color:#50556e;margin:.8em 0}
-.demo{background:#302168;color:white;border-radius:22px;padding:36px 10px;text-align:center;box-shadow:0 10px 40px #372a7012}
-.demo strong{font:700 clamp(54px,6vw,78px)/1.4 'Noto Sans Ethiopic',sans-serif;display:block;margin:0 0 18px}
-kbd{display:inline-block;color:white;border:1px solid #a094cc;border-bottom:4px solid #a094cc;background:#493887;padding:6px 12px;border-radius:8px;font-size:19px}
-small{font-size:14px;color:#52429f;font-weight:650}
-main{background:white;border-radius:21px;border:1px solid #ddddea;padding:clamp(18px,4vw,38px)}
-button{font:inherit;font-weight:600;font-size:15px;cursor:pointer;border:1px solid #dbd9ed;color:#36258a;background:white;padding:.6em 1em;border-radius:10px}
-button[aria-pressed=true],button:hover{background:#5036bc;color:white}
-#choices{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0}
-pre{background:#191b30;color:#f2efff;padding:20px;overflow:auto;border-radius:12px;font:14px/1.7 monospace;white-space:pre-wrap;overflow-wrap:anywhere}
-code{overflow-wrap:anywhere}section{padding:28px 0;border-bottom:1px solid #ddddea}footer{font-size:14px}
-@media(max-width:680px){header{display:block;padding:26px 0}.demo{margin-top:22px;padding:19px}h2{font-size:27px}footer{flex-wrap:wrap}body{font-size:16px}.row{align-items:flex-start}button{font-size:14px}}
-</style>
-<nav><b><img src="icon.png" width="42" height="42" alt="">GeezKey</b>
-<a href="https://github.com/ab-pro-dev/geezkey-apt/issues/new?template=typing.md">Report an issue ↗</a></nav>
-<header><div><small>LINUX &nbsp; / &nbsp; VERSION 1.2.0</small>
-<h1>Type Amharic on Linux.</h1>
-<p>Use your familiar keyboard in editors, browsers and terminals. GeezKey turns Latin keystrokes into Ethiopic letters through IBus.</p></div>
-<div class="demo"><strong lang="am">ሰላም</strong><kbd>s</kbd> <kbd>e</kbd> <kbd>l</kbd> <kbd>a</kbd> <kbd>m</kbd></div></header>
-<main>
-<h2>Install GeezKey</h2>
-<p>Choose your distribution. These commands add the signed GeezKey repository so your package manager can find future updates.</p>
-<div id="choices" role="group" aria-label="Distribution"></div>
-<div class="row"><h3 id="heading">Repository setup</h3><button id="copy" aria-live="polite">Copy commands</button></div>
-<pre id="commands"></pre>
-<noscript>See the <a href="https://github.com/ab-pro-dev/geezkey-apt">installation guide</a>.</noscript>
-<p id="note"></p>
-<details><summary>Check the signing key</summary><p>Compare this fingerprint with the key shown by your package manager before trusting it.</p><code>8207 760C 4828 5295 10B4 8C40 4476 0CFA 6F2C 2E0A</code></details>
-</main>
-<section><h2>Start typing</h2>
-<ol><li>Sign out and back in. Make sure your desktop uses IBus.</li>
-<li>On GNOME, open <b>Settings → Keyboard → Input Sources</b> and add <b>GeezKey (Amharic)</b>. For standalone IBus, run <code>ibus-setup</code> and open <b>Input Method</b>.</li>
-<li>Switch inputs, type <code>selam</code> and press Space. Look for <b lang="am">ሰላም</b>.</li></ol>
-<p>Requires Python 3.11+, GTK 4.6+ and Libadwaita 1.4+. If typing fails, run <code>geezkey --diagnose</code>. Remove private details before sharing the output.</p></section>
-<footer><span>GeezKey · MIT license</span><a href="https://github.com/ab-pro-dev/geezkey-apt/issues">Feedback and support ↗</a></footer>
-<script>
-const base='https://ab-pro-dev.github.io/geezkey-apt',key='8207760C4828529510B48C4044760CFA6F2C2E0A';
-const start='(\nset -eu\ncd "$(mktemp -d)"\n';
-const apt=start+'curl -fsSLo geezkey.gpg '+base+'/apt/geezkey.gpg\necho "1bad8f86e152568c478627d5dfe5d7a11a28951c14d2bf428ddf13021110d6fb  geezkey.gpg" | sha256sum -c -\nsudo install -Dm644 geezkey.gpg /etc/apt/keyrings/geezkey.gpg\necho "deb [signed-by=/etc/apt/keyrings/geezkey.gpg] '+base+'/apt/ ./" | sudo tee /etc/apt/sources.list.d/geezkey.list\nsudo apt update\nsudo apt install geezkey\n)';
-const common=start+'curl -fsSLo geezkey.asc '+base+'/geezkey.asc\necho "9f1c97fe0cc690f276f710035d51af4e01fce7d870b830e629201cdd1d772b07  geezkey.asc" | sha256sum -c -\n';
-const fedora=common+'sudo install -Dm644 geezkey.asc /etc/pki/rpm-gpg/geezkey.asc\ncurl -fsSLo geezkey.repo '+base+'/geezkey.repo\necho "b08986485ad871cd052d1e70fba53835b597ba8cda96121a9097e499fbab7a6f  geezkey.repo" | sha256sum -c -\nsudo install -Dm644 geezkey.repo /etc/yum.repos.d/geezkey.repo\nsudo dnf install geezkey\n)';
-const arch=common+'sudo pacman-key --add geezkey.asc\nsudo pacman-key --lsign-key '+key+'\nif ! grep -Fxq "[geezkey]" /etc/pacman.conf; then\n  printf "\\n[geezkey]\\nSigLevel = Required DatabaseRequired\\nServer = '+base+'/arch/\\n" | sudo tee -a /etc/pacman.conf\nfi\nsudo pacman -Syu geezkey\n)';
-const options=[['Ubuntu · Debian · Kali',apt,'Install curl and ca-certificates first if needed. After setup, use sudo apt install geezkey.'],['Fedora',fedora,'Confirm the key fingerprint for both repository metadata and package signatures.'],['Arch · CachyOS',arch,'This runs a full system upgrade. Review pacman’s changes before confirming. CachyOS uses the Arch package.']];
-const el=id=>document.getElementById(id);
-function select(i){const [label,code,note]=options[i];el('heading').textContent=label;el('commands').textContent=code;el('note').textContent=note;el('copy').textContent='Copy commands';[...el('choices').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i))}
-options.forEach(([label],i)=>{const b=document.createElement('button');b.textContent=label;b.onclick=()=>select(i);el('choices').append(b)});select(0);
-el('copy').onclick=async()=>{try{await navigator.clipboard.writeText(el('commands').textContent);el('copy').textContent='Copied'}catch{el('copy').textContent='Select text below'}};
-</script></html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Install GeezKey · Amharic keyboard for Linux</title>
+    <meta
+      name="description"
+      content="Install GeezKey, a customizable Amharic keyboard for Linux, from signed repositories for Ubuntu, Debian, Kali, Fedora, Arch Linux and CachyOS."
+    />
+    <meta name="theme-color" content="#faf8f2" />
+    <link rel="icon" type="image/png" href="icon.png" />
+    <link rel="icon" type="image/svg+xml" href="assets/mark.svg" />
+    <link rel="apple-touch-icon" href="icon.png" />
+    <script src="assets/theme.js"></script>
+    <link rel="stylesheet" href="assets/style.css" />
+    <script src="assets/install.js" defer></script>
+  </head>
+  <body>
+    <nav aria-label="Main">
+      <a class="brand" href="https://geezkey.vercel.app/"
+        ><img src="assets/mark.svg" width="40" height="40" alt="" />GeezKey</a
+      >
+      <button id="theme-toggle" aria-label="Switch theme">
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20.7 14A9 9 0 0 1 10 3.3 9 9 0 1 0 20.7 14Z" />
+        </svg>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" />
+        </svg>
+      </button>
+      <a
+        class="report"
+        target="_blank"
+        rel="noopener noreferrer"
+        href="https://github.com/ab-pro-dev/geezkey-apt/issues/new?template=typing.md"
+        >Report an issue <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" /></svg
+      ></a>
+    </nav>
+    <main>
+      <header>
+        <div>
+          <h1>Install <em>GeezKey.</em></h1>
+          <p>
+            Type Amharic your way on Linux. Remap keys, customize vowel combinations and save
+            your layouts.
+          </p>
+        </div>
+        <a
+          class="demo"
+          href="https://geezkey.vercel.app/#try"
+          aria-label="Try typing selam in the GeezKey demo"
+        >
+          <strong lang="am">ሰላም</strong>
+          <span><kbd>s</kbd><kbd>e</kbd><kbd>l</kbd><kbd>a</kbd><kbd>m</kbd></span>
+        </a>
+      </header>
+      <section aria-labelledby="setup">
+        <h2 id="setup">Choose your distribution</h2>
+        <p>
+          Run the commands in a terminal to add the signed repository and install GeezKey. Your package
+          manager will handle future updates.
+        </p>
+        <div id="choices" role="group" aria-label="Distribution"></div>
+        <p id="note" aria-live="polite"></p>
+        <div class="terminal">
+          <div class="bar">
+            <span>Terminal</span><span id="status" role="status"></span>
+            <button id="copy">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="8" y="8" width="13" height="13" rx="2" />
+                <path d="M4 16H3V3h13v1" /></svg
+              >Copy commands
+            </button>
+          </div>
+          <pre id="commands" tabindex="0" aria-label="Installation commands"></pre>
+        </div>
+        <noscript
+          ><style>
+            .terminal {
+              display: none;
+            }</style
+          >See the
+          <a href="https://github.com/ab-pro-dev/geezkey-apt" target="_blank" rel="noopener noreferrer"
+            >installation guide</a
+          >.</noscript
+        >
+        <details>
+          <summary>Check the signing key</summary>
+          <p>Compare the key fingerprint with this value before trusting it.</p>
+          <code>8207 760C 4828 5295 10B4 8C40 4476 0CFA 6F2C 2E0A</code>
+        </details>
+      </section>
+      <section aria-labelledby="activate">
+        <h2 id="activate">Start typing</h2>
+        <ol>
+          <li>Sign out and back in. Make sure your desktop uses IBus.</li>
+          <li>
+            On GNOME, open <strong>Settings → Keyboard → Add Input Source</strong>. Choose
+            <strong>Amharic</strong>, select <strong>GeezKey (Amharic)</strong> and click
+            <strong>Add</strong>. <a href="https://geezkey.vercel.app/#setup">View the illustrated guide</a>.
+            For standalone IBus, run <code>ibus-setup</code> and add GeezKey under
+            <strong>Input Method</strong>.
+          </li>
+          <li>
+            Switch to GeezKey from your desktop’s input menu. Type <code>selam</code> and press Space. You
+            should see <strong lang="am">ሰላም</strong>.
+          </li>
+        </ol>
+        <p>
+          GeezKey requires Python 3.11+, GTK 4.6+, Libadwaita 1.4+ and IBus. If typing fails, run
+          <code>geezkey --diagnose</code>. Remove private details before sharing the output.
+        </p>
+      </section>
+    </main>
+    <footer>
+      <span>GeezKey · MIT license</span><a href="https://geezkey.vercel.app/">GeezKey website</a
+      ><a href="https://github.com/ab-pro-dev/geezkey-apt/issues" target="_blank" rel="noopener noreferrer"
+        >Feedback and support ↗</a
+      >
+    </footer>
+  </body>
+</html>
